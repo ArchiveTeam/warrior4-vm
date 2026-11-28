@@ -29,12 +29,12 @@
 ## Remove the leading # first to enable this; lines starting with # are ignored.
 
 # server_names = ['scaleway-fr', 'google', 'yandex', 'cloudflare']
-server_names = [
+#server_names = [
     #'quad9-dnscrypt-ip4-nofilter-pri',
     #'quad9-dnscrypt-ip6-nofilter-pri',
-    'quad9-doh-ip4-port443-nofilter-pri',
-    'quad9-doh-ip6-port443-nofilter-pri'
-]
+    #'quad9-doh-ip4-port443-nofilter-pri',
+    #'quad9-doh-ip6-port443-nofilter-pri'
+#]
 
 
 ## List of local addresses and ports to listen to. Can be IPv4 and/or IPv6.
