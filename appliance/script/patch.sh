@@ -8,11 +8,12 @@ set -e
 
 BACKUP_TAR_PATH="/var/lib/warrior4-appliance/warrior4-backup.tar.gz"
 
+# Build Git commit: 2a64cfbb9e771513be1f45b1ea042147988784ef
 APK_NAME="warrior4-appliance"
-APK_VERSION="4.1-20251022-202251"
+APK_VERSION="4.2-20261129-144219"
 APK_URL="https://warriorhq.archiveteam.org/downloads/warrior4/patch/$APK_NAME-$APK_VERSION.apk"
 #APK_URL="http://10.0.2.2:8000/output/$APK_NAME-$APK_VERSION.apk"
-APK_SHA256="35d5b6997cb7ab162fbc0113c967979b887b4e836a0e6c1cbe1177848b64d077"
+APK_SHA256="f4c94845572329b3ed9baa60edabc11b576bba094221ea05fee8e28d5abe0f15"
 
 if [ ! -f /etc/warrior4-env ]; then
     echo "This does not appear to be the warrior4 image. Exiting for safety."
