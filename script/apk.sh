@@ -31,7 +31,7 @@ install --preserve-timestamps --mode=755 --verbose \
 
 echo "Copying skeleton files to staging directory"
 install --preserve-timestamps --mode=755 --verbose \
-    appliance/skeleton/etc/warrior4* \
+    appliance/skeleton/etc/warrior4*.toml \
     $STAGING_DIR/etc/
 install --preserve-timestamps --mode=755 --verbose \
     appliance/skeleton/etc/init.d/warrior4* \
