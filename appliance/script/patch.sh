@@ -19,6 +19,22 @@ if [ ! -f /etc/warrior4-env ]; then
     exit 1
 fi
 
+. /etc/os-release
+. /etc/warrior4-env
+
+process_warrior_version() {
+    # Versions older than 4.2.1 did not embed a version in warrior4-env
+    if [ -z "$WARRIOR_VERSION" ] && [ "$VERSION_ID" = "3.22.8" ]; then
+        WARRIOR_VERSION="4.2.1-beta.1"
+    elif [ -z "$WARRIOR_VERSION" ] && [ "$VERSION_ID" = "3.22.2" ]; then
+        WARRIOR_VERSION="4.2"
+    elif [ -z "$WARRIOR_VERSION" ] && [ "$VERSION_ID" = "3.20.3" ]; then
+        WARRIOR_VERSION="4.1"
+    elif [ -z "$WARRIOR_VERSION" ]; then
+        WARRIOR_VERSION="4"
+    fi
+}
+
 backup_binaries() {
     echo "Backing up binaries"
 
@@ -55,9 +71,17 @@ restart() {
     sleep 60
 }
 
+process_warrior_version
+
+echo "Warrior version: $WARRIOR_VERSION"
+
 if [ ! -f "$BACKUP_TAR_PATH" ]; then
     backup_binaries
 fi
+
+case "$WARRIOR_VERSION" in
+    *alpha*|*beta*|*rc*) echo "Skipping patching due to prerelease"; exit;;
+esac
 
 if [ -n "$APK_SHA256" ] &&
     [ ! "$(apk info -vv | grep $APK_NAME-$APK_VERSION)" ]
