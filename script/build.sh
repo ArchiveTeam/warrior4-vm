@@ -30,6 +30,9 @@ install --preserve-timestamps --mode=755 --verbose -D \
 echo "Copying skeleton files to staging directory"
 (cd appliance/skeleton/ && find -type f -exec install --preserve-timestamps --mode=755 --verbose -D "{}" "../../$STAGING_DIR/{}" \;)
 
+echo "Embedding version info"
+echo "WARRIOR_VERSION=$APP_VERSION" >> $STAGING_DIR/etc/warrior4-env
+
 echo "Creating Alpine disk image"
 sudo $LIB_DIR/alpine-make-vm-image/alpine-make-vm-image \
     --branch v3.22 \
