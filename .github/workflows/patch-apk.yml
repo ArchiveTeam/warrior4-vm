@@ -32,7 +32,7 @@ jobs:
         working-directory: ./fpm/
         run: |
           gem build fpm.gemspec
-          gem install --user-install --local fpm-1.17.0.gem
+          gem install --user-install fpm-1.17.0.gem
       - name: Running build script
         run: ./script/apk.sh
       - name: Save apk
