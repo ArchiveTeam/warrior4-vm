@@ -8,10 +8,6 @@ use hickory_resolver::{
 
 use crate::config::TargetConfig;
 
-pub fn build_custom_public_dns_resolver(config: &TargetConfig) -> TokioResolver {
-    build_udp_resolver(&config.public_dns_resolver)
-}
-
 pub fn build_custom_cleartext_dns_resolver(config: &TargetConfig) -> TokioResolver {
     build_udp_resolver(&config.cleartext_dns_resolver)
 }

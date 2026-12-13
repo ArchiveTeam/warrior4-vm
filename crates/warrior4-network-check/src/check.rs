@@ -38,9 +38,7 @@ impl Display for TestResult {
 
 #[derive(Debug, Default)]
 pub struct Report {
-    /// Test of whether we can contact any public resolver.
-    pub public_dns_resolver: TestResult,
-    /// Test of whether our DNS resolver of choice is rejected.
+    /// Test of whether we can contact any DNS resolver.
     pub cleartext_dns_resolver: TestResult,
     /// Test of whether encrypted connection to a DNS resolver is rejected.
     pub encrypted_dns_resolver: TestResult,
@@ -71,7 +69,6 @@ impl Report {
 #[allow(clippy::result_large_err)]
 pub async fn check_network(config: &TargetConfig) -> Result<Report, (Report, std::io::Error)> {
     let mut report = Report::default();
-    let public_dns_resolver = crate::builder::build_custom_public_dns_resolver(config);
     let cleartext_dns_resolver = crate::builder::build_custom_cleartext_dns_resolver(config);
     let encrypted_dns_resolver = crate::builder::build_custom_encrypted_dns_resolver(config);
     let system_dns_resolver = crate::builder::build_system_dns_resolver();
@@ -79,13 +76,9 @@ pub async fn check_network(config: &TargetConfig) -> Result<Report, (Report, std
     let nonexistent_domain = format_random_domain(&config.nonexistent_domain);
     let cleartext_url = config.url.replace("{protocol}", "http");
     let encrypted_url = config.url.replace("{protocol}", "https");
+    let url_link = config.url.replace("{protocol}://", "");
 
     eprintln!("Testing DNS resolver ({domain}):");
-
-    eprint!("  Public ... ");
-    let result = check_dns_resolver(&public_dns_resolver, domain).await;
-    eprintln!("{result}");
-    report.public_dns_resolver = result;
 
     eprint!("  Cleartext ... ");
     let result = check_dns_resolver(&cleartext_dns_resolver, domain).await;
@@ -114,7 +107,7 @@ pub async fn check_network(config: &TargetConfig) -> Result<Report, (Report, std
     eprintln!("{result}");
     report.non_existent_domain_system = result;
 
-    eprintln!("Checking web page download ({cleartext_url}):");
+    eprintln!("Checking web page download ({url_link}):");
 
     eprint!("  Cleartext ... ");
     let result = check_download(

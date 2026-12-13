@@ -5,11 +5,9 @@ use serde::Deserialize;
 /// target.json config object.
 #[derive(Deserialize)]
 pub struct TargetConfig {
-    /// Popular public DNS resolvers around the world for basic test.
-    pub public_dns_resolver: Vec<IpAddr>,
-    /// IP addresses of DNS resolvers that ArchiveTeam uses.
+    /// Public DNS resolvers around the world and ones that ArchiveTeam uses.
     pub cleartext_dns_resolver: Vec<IpAddr>,
-    /// The second item is the domain name for DNS-over-TLS.
+    /// DNS resolvers supporting DNS-over-TLS. The second item is the domain name.
     pub encrypted_dns_resolver: Vec<(IpAddr, String)>,
     /// A valid domain name.
     pub domain: String,
