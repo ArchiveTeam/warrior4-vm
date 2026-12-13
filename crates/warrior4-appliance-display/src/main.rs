@@ -211,7 +211,7 @@ fn add_help(cursive: &mut Cursive) {
 
 /// Add the window that shows the status information
 fn add_info_panel(cursive: &mut Cursive) {
-    let text_view = TextView::new("Waiting for status update...")
+    let text_view = TextView::new("Waiting for warrior4-appliance service...")
         .with_name(INFO_TEXT_VIEW)
         .scrollable();
     let progress_bar = ProgressBar::new().with_name(INFO_PROGRESS_BAR);
@@ -270,7 +270,7 @@ fn show_command_output(cursive: &mut Cursive, text: String) {
             view.set_content("");
         } else {
             let content = StyledString::styled(
-                format!("\n{}", &text),
+                format!("\n{text}"),
                 Style::inherit_parent().combine(Effect::Dim),
             );
             view.set_content(content);
