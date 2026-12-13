@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           submodules: true
       - name: Save build timestamp
@@ -20,8 +20,19 @@ jobs:
         uses: Swatinem/rust-cache@v2
       - name: Set up path
         run: ruby -e 'puts Gem.user_dir + "/bin"' >> "$GITHUB_PATH"
-      - name: Install fpm
-        run: gem install --user-install fpm
+      # - name: Install fpm
+      #   run: gem install --user-install fpm
+      - name: Checkout fpm
+        uses: actions/checkout@v7
+        with:
+          repository: jordansissel/fpm
+          path: fpm
+          ref: "635422051988b56625adef045d0d719b19f1d9e8"
+      - name: Build and install latest fpm
+        working-directory: ./fpm/
+        run: |
+          gem build fpm.gemspec
+          gem install --user-install --local fpm-1.17.0.gem
       - name: Running build script
         run: ./script/apk.sh
       - name: Save apk
