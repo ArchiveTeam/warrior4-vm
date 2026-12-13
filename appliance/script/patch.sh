@@ -9,10 +9,8 @@ set -e
 BACKUP_TAR_PATH="/var/lib/warrior4-appliance/warrior4-backup.tar.gz"
 
 APK_NAME="warrior4-appliance"
-APK_VERSION="4.1-20251022-202251"
-APK_URL="https://warriorhq.archiveteam.org/downloads/warrior4/patch/$APK_NAME-$APK_VERSION.apk"
-#APK_URL="http://10.0.2.2:8000/output/$APK_NAME-$APK_VERSION.apk"
-APK_SHA256="35d5b6997cb7ab162fbc0113c967979b887b4e836a0e6c1cbe1177848b64d077"
+APK_URL_PREFIX="https://warriorhq.archiveteam.org/downloads/warrior4/patch"
+#APK_URL_PREFIX="http://10.0.2.2:8000/output"
 
 if [ ! -f /etc/warrior4-env ]; then
     echo "This does not appear to be the warrior4 image. Exiting for safety."
@@ -46,9 +44,11 @@ backup_binaries() {
 }
 
 patch_by_apk() {
+    # Args: version string, sha256 string
+    echo "Installing apk version $1"
     echo "Downloading apk..."
     # This is BusyBox's wget
-    wget "$1" -O /tmp/warrior4-patch.apk
+    wget "$APK_URL_PREFIX/$APK_NAME-$1.apk" -O /tmp/warrior4-patch.apk
     echo "$2 /tmp/warrior4-patch.apk" > /tmp/warrior4-patch-checksum
     sha256sum -c /tmp/warrior4-patch-checksum
     exit_code=$?
@@ -62,6 +62,11 @@ patch_by_apk() {
     apk add --allow-untrusted /tmp/warrior4-patch.apk
 
     echo "Patching by apk done"
+}
+
+is_installed() {
+    # Args: version string
+    [ -n "`apk info -vv | grep $APK_NAME-$1`" ]
 }
 
 restart() {
@@ -79,15 +84,31 @@ if [ ! -f "$BACKUP_TAR_PATH" ]; then
     backup_binaries
 fi
 
+install_apk_version=""
+install_apk_hash=""
+
 case "$WARRIOR_VERSION" in
-    *alpha*|*beta*|*rc*) echo "Skipping patching due to prerelease"; exit;;
+    *alpha*|*beta*|*rc*)
+        echo "Skipping patching due to prerelease"
+        exit
+        ;;
+    (4.2.1|4.2.1-*)
+        # no patch
+        ;;
+    *)
+        # Build commit 773f72fe313ed8de5b1885806ea21f1e6a9b1683
+        install_apk_version="4.1-20251022-202251"
+        install_apk_hash="35d5b6997cb7ab162fbc0113c967979b887b4e836a0e6c1cbe1177848b64d077"
+        ;;
 esac
 
-if [ -n "$APK_SHA256" ] &&
-    [ ! "$(apk info -vv | grep $APK_NAME-$APK_VERSION)" ]
-then
-    patch_by_apk "$APK_URL" "$APK_SHA256"
+if [ -z "$install_apk_hash" ] || [ -z "$install_apk_version" ]; then
+    echo "No updates needed"
+elif ! is_installed "$install_apk_version"; then
+    patch_by_apk "$install_apk_version" "$install_apk_hash"
     restart
+else
+    echo "Latest update already installed"
 fi
 
 echo "Done patching"
