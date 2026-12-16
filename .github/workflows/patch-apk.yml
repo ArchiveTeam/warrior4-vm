@@ -18,21 +18,16 @@ jobs:
         run: rustup target add x86_64-unknown-linux-musl
       - name: Cache Rust
         uses: Swatinem/rust-cache@v2
-      - name: Set up path
-        run: ruby -e 'puts Gem.user_dir + "/bin"' >> "$GITHUB_PATH"
+      # - name: Set up path
+      #   run: ruby -e 'puts Gem.user_dir + "/bin"' >> "$GITHUB_PATH"
       # - name: Install fpm
       #   run: gem install --user-install fpm
-      - name: Checkout fpm
-        uses: actions/checkout@v7
+      - name: Set up Go version
+        uses: actions/setup-go@v7
         with:
-          repository: jordansissel/fpm
-          path: fpm
-          ref: "635422051988b56625adef045d0d719b19f1d9e8"
-      - name: Build and install latest fpm
-        working-directory: ./fpm/
-        run: |
-          gem build fpm.gemspec
-          gem install --user-install fpm-1.17.0.gem
+          go-version: '1.27.4'
+      - name: Install nfpm
+        run: go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.49.2
       - name: Running build script
         run: ./script/apk.sh
       - name: Save apk

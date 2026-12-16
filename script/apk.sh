@@ -47,11 +47,15 @@ install --preserve-timestamps --mode=755 --verbose \
     $STAGING_DIR/usr/share/warrior4-network-check/
 
 echo "Creating apk"
-fpm -s dir -t apk -p $OUTPUT_DIR/$APK_FILENAME \
-    --name $APK_PACKAGE --version $APK_VERSION \
-    --chdir $STAGING_DIR \
-    --config-files etc/ \
-    .
+# fpm -s dir -t apk -p $OUTPUT_DIR/$APK_FILENAME \
+#     --name $APK_PACKAGE --version $APK_VERSION \
+#     --chdir $STAGING_DIR \
+#     --config-files etc/ \
+#     .
+VERSION="$APK_VERSION" STAGING_DIR="$STAGING_DIR" \
+    nfpm package --config script/nfpm.yaml \
+    --packager apk \
+    --target $OUTPUT_DIR/$APK_FILENAME
 
 checksum=$( sha256sum $OUTPUT_DIR/$APK_FILENAME)
 
