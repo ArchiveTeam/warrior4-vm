@@ -12,6 +12,9 @@ display_ipc_address = "127.0.0.1:40100"
 ## URL of an executable/script to be downloaded and run on boot up for live patching
 patch_script_url = "https://raw.githubusercontent.com/ArchiveTeam/warrior4-vm/patch/appliance/script/patch.sh"
 
+## Ignore network check failures when the system is booting
+ignore_network_check_failure = false
+
 ## Name of the Watchtower container
 watchtower_name = "watchtower"
 ## Path of an executable/script to be run to create the Watchtower container

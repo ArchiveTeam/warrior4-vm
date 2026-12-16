@@ -347,7 +347,7 @@ impl Manager {
                 self.display_command_output(text);
             })?;
 
-            if status.success() {
+            if status.success() || self.config.ignore_network_check_failure {
                 std::thread::sleep(Duration::from_secs(5));
                 self.display_command_output("");
                 return Ok(());
