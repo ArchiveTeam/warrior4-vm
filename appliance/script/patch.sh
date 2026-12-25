@@ -95,10 +95,13 @@ case "$WARRIOR_VERSION" in
     (4.2.1|4.2.1-*)
         # no patch
         ;;
-    *)
+    (4.2|4.1|4)
         # Build commit 773f72fe313ed8de5b1885806ea21f1e6a9b1683
         install_apk_version="4.1-20251022-202251"
         install_apk_hash="35d5b6997cb7ab162fbc0113c967979b887b4e836a0e6c1cbe1177848b64d077"
+        ;;
+    *)
+        # no patch
         ;;
 esac
 

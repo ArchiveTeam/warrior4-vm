@@ -1,0 +1,12 @@
+name: "warrior4-appliance"
+arch: "amd64"
+platform: "linux"
+version: "${VERSION}"
+contents:
+  - src: ${STAGING_DIR}/usr/
+    dst: /usr
+    expand: true
+  - src: ${STAGING_DIR}/etc/
+    dst: /etc
+    type: config
+    expand: true

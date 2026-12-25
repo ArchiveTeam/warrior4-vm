@@ -15,6 +15,9 @@ pub struct AppConfig {
     pub display_ipc_address: SocketAddr,
     pub patch_script_url: Option<String>,
 
+    #[serde(default)]
+    pub ignore_network_check_failure: bool,
+
     // Watchtower container
     pub watchtower_name: String,
     pub watchtower_creator: PathBuf,
