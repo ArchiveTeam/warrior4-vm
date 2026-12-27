@@ -23,14 +23,14 @@ fn build_udp_resolver(addresses: &[IpAddr]) -> TokioResolver {
 
     let mut builder =
         TokioResolver::builder_with_config(resolver_config, TokioRuntimeProvider::default());
-    config_resolver(builder.options_mut());
+    config_resolver(builder.options_mut(), addresses.len());
 
     builder.build().unwrap()
 }
 
-fn config_resolver(options: &mut ResolverOpts) {
+fn config_resolver(options: &mut ResolverOpts, server_count: usize) {
     options.use_hosts_file = ResolveHosts::Never;
-    options.attempts = 4;
+    options.attempts = 4.max(server_count);
     // Quad9 does not seem to like multiple TLS connections.
     options.num_concurrent_reqs = 1;
 }
@@ -49,7 +49,7 @@ pub fn build_custom_encrypted_dns_resolver(config: &TargetConfig) -> TokioResolv
 
     let mut builder =
         TokioResolver::builder_with_config(resolver_config, TokioRuntimeProvider::default());
-    config_resolver(builder.options_mut());
+    config_resolver(builder.options_mut(), config.encrypted_dns_resolver.len());
 
     builder.build().unwrap()
 }
