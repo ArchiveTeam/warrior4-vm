@@ -93,7 +93,9 @@ case "$WARRIOR_VERSION" in
         exit
         ;;
     (4.2.1|4.2.1-*)
-        # no patch
+        # Build commit a1f88c78f3a2f64b603a410342e9b8442cffa082
+        install_apk_version="4.2.1-20261227-222120"
+        install_apk_hash="6d35c40619573a3f368c99855e69334fd4760666b0561eb19ede34b137e4f001"
         ;;
     (4.2|4.1|4)
         # Build commit 773f72fe313ed8de5b1885806ea21f1e6a9b1683

@@ -60,6 +60,7 @@ VERSION="$APK_VERSION" STAGING_DIR="$STAGING_DIR" \
 checksum=$( sha256sum $OUTPUT_DIR/$APK_FILENAME)
 
 echo "Creating patch/apk done"
+echo "git commit: `git rev-parse HEAD`"
 echo "path: $OUTPUT_DIR/$APK_FILENAME"
 echo "name: $APK_PACKAGE"
 echo "version: $APK_VERSION"
