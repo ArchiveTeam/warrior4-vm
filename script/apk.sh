@@ -6,10 +6,17 @@ set -e
 
 STAGING_DIR="$OUTPUT_DIR/patch-staging"
 
+# apk file versions use their own strict numbering system:
+# digit{.digit}...{letter}{_suf{#}}...{~hash}{-r#}
 # https://wiki.alpinelinux.org/wiki/Package_policies
 APK_PACKAGE=warrior4-appliance
-APK_VERSION="$APP_VERSION-$( date --utc +%Y%m%d-%H%M%S )"
+APK_VERSION=$(echo "$APP_VERSION" | sed -E 's/-([a-z]+).?([0-9]+)?/_\1\2/')_p$( date --utc +%Y%m%d%H%M%S )
 APK_FILENAME="warrior4-appliance-$APK_VERSION.apk"
+
+if [ ! `echo "$APP_VERSION" | grep -x -E '[0-9.]+(-(alpha|beta|rc|pre)[0-9.]*)?'` ]; then
+    echo "App Version string '$APP_VERSION' is invalid. (apk version '$APK_VERSION')"
+    exit 1
+fi
 
 echo "Staging directory: $STAGING_DIR"
 mkdir -p $STAGING_DIR
