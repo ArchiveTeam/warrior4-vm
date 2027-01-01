@@ -54,6 +54,26 @@ pub fn build_custom_encrypted_dns_resolver(config: &TargetConfig) -> TokioResolv
     builder.build().unwrap()
 }
 
+pub fn build_custom_https_dns_resolver(config: &TargetConfig) -> TokioResolver {
+    let mut nameserver_configs = Vec::new();
+
+    for (address, hostname) in &config.encrypted_dns_resolver {
+        nameserver_configs.push(NameServerConfig::https(
+            *address,
+            Arc::from(hostname.as_str()),
+            None,
+        ));
+    }
+
+    let resolver_config = ResolverConfig::from_name_servers(nameserver_configs);
+
+    let mut builder =
+        TokioResolver::builder_with_config(resolver_config, TokioRuntimeProvider::default());
+    config_resolver(builder.options_mut(), config.encrypted_dns_resolver.len());
+
+    builder.build().unwrap()
+}
+
 pub fn build_system_dns_resolver() -> TokioResolver {
     let builder = TokioResolver::builder_tokio().unwrap();
 

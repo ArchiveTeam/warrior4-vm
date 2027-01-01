@@ -42,6 +42,8 @@ pub struct Report {
     pub cleartext_dns_resolver: TestResult,
     /// Test of whether encrypted connection to a DNS resolver is rejected.
     pub encrypted_dns_resolver: TestResult,
+    /// Test of whether HTTPS connection to a DNS resolver is rejected.
+    pub https_dns_resolver: TestResult,
     /// Test of the configuration and functionality of the system DNS resolver.
     pub system_dns_resolver: TestResult,
     /// Test of whether the network has a redirection service.
@@ -71,6 +73,7 @@ pub async fn check_network(config: &TargetConfig) -> Result<Report, (Report, std
     let mut report = Report::default();
     let cleartext_dns_resolver = crate::builder::build_custom_cleartext_dns_resolver(config);
     let encrypted_dns_resolver = crate::builder::build_custom_encrypted_dns_resolver(config);
+    let https_dns_resolver = crate::builder::build_custom_https_dns_resolver(config);
     let system_dns_resolver = crate::builder::build_system_dns_resolver();
     let domain = &config.domain;
     let nonexistent_domain = format_random_domain(&config.nonexistent_domain);
@@ -85,10 +88,15 @@ pub async fn check_network(config: &TargetConfig) -> Result<Report, (Report, std
     eprintln!("{result}");
     report.cleartext_dns_resolver = result;
 
-    eprint!("  Encrypted ... ");
+    eprint!("  Encrypted (DoT) ... ");
     let result = check_dns_resolver(&encrypted_dns_resolver, domain).await;
     eprintln!("{result}");
     report.encrypted_dns_resolver = result;
+
+    eprint!("  Encrypted (DoH) ... ");
+    let result = check_dns_resolver(&https_dns_resolver, domain).await;
+    eprintln!("{result}");
+    report.https_dns_resolver = result;
 
     eprint!("  System... ");
     let result = check_dns_resolver(&system_dns_resolver, domain).await;
